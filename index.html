@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNG - Universidad Nueva Generación</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f2e;
+    --navy-mid: #111740;
+    --navy-light: #1a2260;
+    --gold: #f0b429;
+    --gold-light: #ffd166;
+    --gold-dark: #c88a00;
+    --cyan: #00d4ff;
+    --cyan-dim: #0099bb;
+    --white: #f8f9ff;
+    --gray-100: #e8eaf6;
+    --gray-200: #c5c8e0;
+    --gray-400: #7b80a8;
+    --gray-600: #3d4275;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+    --sidebar-w: 260px;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── SPLASH / LOGIN ─────────────────────────────── */
+  #splash {
+    position: fixed; inset: 0; z-index: 1000;
+    background: linear-gradient(135deg, #040917 0%, #0a0f2e 40%, #0d1a4a 70%, #0a0f2e 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .splash-bg {
+    position: absolute; inset: 0; overflow: hidden;
+    background-image: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(0,212,255,0.08) 0%, transparent 60%),
+                      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(240,180,41,0.06) 0%, transparent 50%);
+  }
+  .splash-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .login-card {
+    position: relative; z-index: 2;
+    background: rgba(10,15,46,0.9);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 48px 44px;
+    width: 420px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 80px rgba(0,212,255,0.1), 0 24px 60px rgba(0,0,0,0.6);
+    animation: fadeUp 0.6s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .logo-mark {
+    width: 60px; height: 60px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--cyan) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: var(--navy); font-weight: 700;
+    margin-bottom: 20px; letter-spacing: -1px;
+  }
+  .login-title { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--white); margin-bottom: 4px; }
+  .login-sub { font-size: 13px; color: var(--gray-400); margin-bottom: 32px; }
+  .role-tabs { display: flex; gap: 8px; margin-bottom: 28px; }
+  .role-tab {
+    flex: 1; padding: 10px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--gray-400); font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; font-family: 'Sora', sans-serif; text-align: center;
+  }
+  .role-tab.active { background: rgba(240,180,41,0.12); border-color: var(--gold); color: var(--gold); }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-size: 12px; color: var(--gray-400); margin-bottom: 6px; display: block; letter-spacing: 0.5px; text-transform: uppercase; }
+  .form-input {
+    width: 100%; padding: 12px 16px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); font-size: 14px; font-family: 'Sora', sans-serif;
+    transition: border-color 0.2s; outline: none;
+  }
+  .form-input:focus { border-color: var(--cyan); background: rgba(0,212,255,0.05); }
+  .form-input::placeholder { color: var(--gray-600); }
+  .btn-primary {
+    width: 100%; padding: 14px; border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border: none; color: var(--navy); font-size: 14px; font-weight: 700;
+    font-family: 'Sora', sans-serif; cursor: pointer; letter-spacing: 0.3px;
+    transition: all 0.2s; margin-top: 8px;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(240,180,41,0.3); }
+  .login-demo { margin-top: 20px; text-align: center; font-size: 12px; color: var(--gray-600); }
+  .login-demo span { color: var(--cyan); cursor: pointer; }
+
+  /* ─── APP SHELL ─────────────────────────────────── */
+  #app { display: none; min-height: 100vh; }
+  #app.visible { display: flex; }
+
+  /* ─── SIDEBAR ───────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-w); min-height: 100vh; flex-shrink: 0;
+    background: rgba(5,9,30,0.95); border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex; flex-direction: column; position: sticky; top: 0;
+    backdrop-filter: blur(10px);
+  }
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-mark-sm {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--cyan) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--navy); font-weight: 700;
+    flex-shrink: 0;
+  }
+  .logo-text { }
+  .logo-name { font-size: 13px; font-weight: 700; color: var(--white); line-height: 1.2; }
+  .logo-tagline { font-size: 10px; color: var(--gray-400); letter-spacing: 0.5px; }
+
+  .sidebar-user {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .user-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--navy-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--white); flex-shrink: 0;
+  }
+  .user-info .name { font-size: 13px; font-weight: 600; color: var(--white); }
+  .user-info .role-badge {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    background: rgba(240,180,41,0.15); color: var(--gold); display: inline-block; margin-top: 2px;
+  }
+  .role-badge.profesor { background: rgba(0,212,255,0.12); color: var(--cyan); }
+
+  .sidebar-nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+  .nav-section { padding: 0 16px; margin-bottom: 4px; }
+  .nav-label { font-size: 10px; color: var(--gray-600); letter-spacing: 1px; text-transform: uppercase; padding: 8px 8px 4px; font-weight: 600; }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+    cursor: pointer; transition: all 0.15s; color: var(--gray-400); font-size: 13px; font-weight: 500;
+    margin-bottom: 2px; border: 1px solid transparent;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--white); }
+  .nav-item.active { background: rgba(240,180,41,0.1); color: var(--gold); border-color: rgba(240,180,41,0.15); }
+  .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .nav-badge {
+    margin-left: auto; font-size: 10px; padding: 2px 7px; border-radius: 20px;
+    background: var(--gold); color: var(--navy); font-weight: 700;
+  }
+
+  .sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .logout-btn {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+    cursor: pointer; color: var(--gray-400); font-size: 13px; transition: all 0.15s; width: 100%;
+    background: none; border: none; font-family: 'Sora', sans-serif;
+  }
+  .logout-btn:hover { color: var(--danger); background: rgba(239,68,68,0.08); }
+
+  /* ─── MAIN CONTENT ──────────────────────────────── */
+  .main { flex: 1; min-height: 100vh; overflow-y: auto; background: var(--navy); }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    padding: 16px 32px; background: rgba(10,15,46,0.8); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .page-title { font-size: 20px; font-weight: 600; color: var(--white); }
+  .topbar-actions { display: flex; align-items: center; gap: 12px; }
+  .notif-btn {
+    position: relative; width: 40px; height: 40px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--gray-400); transition: all 0.2s;
+  }
+  .notif-btn:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+  .notif-dot {
+    position: absolute; top: 8px; right: 8px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--gold); border: 2px solid var(--navy);
+  }
+  .content { padding: 32px; }
+
+  /* ─── PAGES ─────────────────────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; animation: pageIn 0.3s ease; }
+  @keyframes pageIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ─── DASHBOARD ─────────────────────────────────── */
+  .welcome-banner {
+    background: linear-gradient(135deg, rgba(240,180,41,0.12) 0%, rgba(0,212,255,0.08) 100%);
+    border: 1px solid rgba(240,180,41,0.2); border-radius: 16px;
+    padding: 28px 32px; margin-bottom: 28px; position: relative; overflow: hidden;
+  }
+  .welcome-banner::before {
+    content: ''; position: absolute; right: -20px; top: -20px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  }
+  .welcome-banner h2 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--white); margin-bottom: 4px; }
+  .welcome-banner p { font-size: 14px; color: var(--gray-400); }
+  .welcome-date { position: absolute; right: 32px; top: 28px; text-align: right; }
+  .welcome-date .date { font-size: 22px; font-weight: 700; color: var(--gold); font-family: 'JetBrains Mono', monospace; }
+  .welcome-date .day { font-size: 12px; color: var(--gray-400); }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius);
+    padding: 20px; transition: transform 0.2s, border-color 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.15); }
+  .stat-icon {
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .stat-icon.gold { background: rgba(240,180,41,0.15); }
+  .stat-icon.cyan { background: rgba(0,212,255,0.1); }
+  .stat-icon.green { background: rgba(34,197,94,0.1); }
+  .stat-icon.purple { background: rgba(139,92,246,0.1); }
+  .stat-icon svg { width: 20px; height: 20px; }
+  .stat-value { font-size: 28px; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--gray-400); }
+  .stat-change { font-size: 11px; margin-top: 4px; }
+  .stat-change.up { color: var(--success); }
+  .stat-change.down { color: var(--danger); }
+
+  .dashboard-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
+
+  /* ─── CARDS ─────────────────────────────────────── */
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--white); }
+  .card-action { font-size: 12px; color: var(--cyan); cursor: pointer; }
+
+  /* ─── HORARIOS ──────────────────────────────────── */
+  .schedule-grid { display: grid; grid-template-columns: 80px repeat(5, 1fr); gap: 8px; font-size: 12px; }
+  .schedule-header { color: var(--gray-400); font-weight: 600; padding: 8px; text-align: center; }
+  .schedule-time { color: var(--gray-600); font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 6px 4px; display: flex; align-items: center; }
+  .schedule-cell { border-radius: var(--radius-sm); min-height: 52px; }
+  .schedule-class {
+    border-radius: var(--radius-sm); padding: 8px; min-height: 52px;
+    display: flex; flex-direction: column; justify-content: center; cursor: pointer; transition: opacity 0.2s;
+  }
+  .schedule-class:hover { opacity: 0.85; }
+  .sc-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.95); }
+  .sc-room { font-size: 10px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+  .sc-blue { background: rgba(59,130,246,0.25); border: 1px solid rgba(59,130,246,0.3); }
+  .sc-green { background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.25); }
+  .sc-purple { background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.25); }
+  .sc-amber { background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.25); }
+  .sc-cyan { background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.2); }
+  .sc-pink { background: rgba(236,72,153,0.2); border: 1px solid rgba(236,72,153,0.25); }
+
+  /* ─── CALIFICACIONES ─────────────────────────────── */
+  .grades-table { width: 100%; border-collapse: collapse; }
+  .grades-table th { padding: 10px 14px; text-align: left; font-size: 11px; color: var(--gray-400); letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1px solid var(--card-border); }
+  .grades-table td { padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 13px; }
+  .grades-table tr:last-child td { border-bottom: none; }
+  .grades-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .grade-pill {
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .grade-a { background: rgba(34,197,94,0.15); color: var(--success); }
+  .grade-b { background: rgba(59,130,246,0.15); color: var(--info); }
+  .grade-c { background: rgba(245,158,11,0.15); color: var(--warning); }
+  .grade-d { background: rgba(239,68,68,0.15); color: var(--danger); }
+  .progress-bar-wrap { background: rgba(255,255,255,0.08); border-radius: 20px; height: 6px; width: 100px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+
+  /* ─── INSCRIPCIÓN ───────────────────────────────── */
+  .subject-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .subject-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius);
+    padding: 20px; cursor: pointer; transition: all 0.2s;
+  }
+  .subject-card:hover { border-color: rgba(240,180,41,0.3); transform: translateY(-2px); }
+  .subject-card.enrolled { border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.04); }
+  .subject-card.full { opacity: 0.5; cursor: not-allowed; }
+  .subj-code { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--cyan); letter-spacing: 1px; margin-bottom: 6px; }
+  .subj-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .subj-info { font-size: 12px; color: var(--gray-400); margin-bottom: 12px; }
+  .subj-meta { display: flex; justify-content: space-between; align-items: center; }
+  .subj-credits {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    background: rgba(240,180,41,0.1); color: var(--gold);
+  }
+  .subj-status {
+    font-size: 11px; font-weight: 600;
+  }
+  .btn-enroll {
+    width: 100%; margin-top: 12px; padding: 9px; border-radius: var(--radius-sm);
+    background: rgba(240,180,41,0.12); border: 1px solid rgba(240,180,41,0.25);
+    color: var(--gold); font-size: 12px; font-weight: 600; cursor: pointer;
+    font-family: 'Sora', sans-serif; transition: all 0.2s;
+  }
+  .btn-enroll:hover { background: rgba(240,180,41,0.2); }
+  .btn-enroll.enrolled { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25); color: var(--success); }
+  .btn-enroll.enrolled:hover { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.25); color: var(--danger); }
+
+  /* ─── PAGOS ─────────────────────────────────────── */
+  .payment-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; }
+  .payment-history { }
+  .payment-row {
+    display: flex; align-items: center; padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05); gap: 16px;
+  }
+  .payment-row:last-child { border-bottom: none; }
+  .payment-icon {
+    width: 40px; height: 40px; border-radius: var(--radius-sm); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pi-paid { background: rgba(34,197,94,0.12); }
+  .pi-pending { background: rgba(245,158,11,0.12); }
+  .pi-overdue { background: rgba(239,68,68,0.12); }
+  .payment-info { flex: 1; }
+  .payment-concept { font-size: 13px; font-weight: 500; color: var(--white); }
+  .payment-date { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+  .payment-amount { font-size: 15px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .payment-status { font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+  .ps-paid { background: rgba(34,197,94,0.12); color: var(--success); }
+  .ps-pending { background: rgba(245,158,11,0.12); color: var(--warning); }
+  .ps-overdue { background: rgba(239,68,68,0.12); color: var(--danger); }
+
+  .payment-simulator {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .sim-title { font-size: 15px; font-weight: 600; margin-bottom: 20px; }
+  .sim-amount { text-align: center; margin: 24px 0; }
+  .sim-amount .amount { font-size: 40px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--gold); }
+  .sim-amount .label { font-size: 12px; color: var(--gray-400); margin-top: 4px; }
+  .sim-select {
+    width: 100%; padding: 12px 14px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); font-size: 13px; font-family: 'Sora', sans-serif;
+    margin-bottom: 12px; outline: none; cursor: pointer;
+  }
+  .sim-select option { background: var(--navy-mid); }
+  .sim-breakdown { margin: 20px 0; }
+  .sim-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .sim-row.total { border-top: 1px solid rgba(255,255,255,0.12); border-bottom: none; padding-top: 12px; margin-top: 4px; font-weight: 700; font-size: 14px; }
+  .btn-pay {
+    width: 100%; padding: 14px; border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--gold) 0%, #e09200 100%);
+    border: none; color: var(--navy); font-size: 14px; font-weight: 700;
+    font-family: 'Sora', sans-serif; cursor: pointer; margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .btn-pay:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(240,180,41,0.3); }
+
+  /* ─── NOTIFICACIONES ─────────────────────────────── */
+  .notif-list { display: flex; flex-direction: column; gap: 12px; }
+  .notif-item {
+    display: flex; gap: 14px; padding: 16px; border-radius: var(--radius);
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-left: 3px solid transparent; cursor: pointer; transition: all 0.2s;
+  }
+  .notif-item:hover { background: rgba(255,255,255,0.04); }
+  .notif-item.unread { border-left-color: var(--gold); }
+  .notif-icon { width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .notif-icon.info { background: rgba(59,130,246,0.15); }
+  .notif-icon.warning { background: rgba(245,158,11,0.15); }
+  .notif-icon.success { background: rgba(34,197,94,0.15); }
+  .notif-icon.danger { background: rgba(239,68,68,0.15); }
+  .notif-content { flex: 1; }
+  .notif-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+  .notif-text { font-size: 12px; color: var(--gray-400); line-height: 1.5; }
+  .notif-time { font-size: 11px; color: var(--gray-600); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+  .notif-unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
+
+  /* ─── CARGA NOTAS (PROFESOR) ─────────────────────── */
+  .nota-form {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 10px;
+    align-items: end; margin-bottom: 8px;
+  }
+  .nota-row { background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); }
+  .nota-row:hover { background: rgba(255,255,255,0.04); }
+  .nota-input {
+    width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--white); font-size: 13px; font-family: 'Sora', sans-serif; outline: none;
+  }
+  .nota-input:focus { border-color: var(--cyan); }
+  .btn-save {
+    padding: 10px 18px; border-radius: var(--radius-sm);
+    background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.25);
+    color: var(--success); font-size: 12px; font-weight: 600; cursor: pointer;
+    font-family: 'Sora', sans-serif; white-space: nowrap; transition: all 0.2s;
+  }
+  .btn-save:hover { background: rgba(34,197,94,0.25); }
+
+  /* ─── MODAL ─────────────────────────────────────── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 32px; width: 480px;
+    animation: fadeUp 0.3s ease; box-shadow: var(--shadow);
+  }
+  .modal h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .modal p { font-size: 13px; color: var(--gray-400); margin-bottom: 20px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+  .btn-cancel {
+    padding: 10px 20px; border-radius: var(--radius-sm);
+    background: none; border: 1px solid rgba(255,255,255,0.12);
+    color: var(--gray-400); cursor: pointer; font-family: 'Sora', sans-serif; font-size: 13px;
+    transition: all 0.2s;
+  }
+  .btn-cancel:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+  .btn-confirm {
+    padding: 10px 24px; border-radius: var(--radius-sm);
+    background: var(--gold); border: none; color: var(--navy);
+    font-weight: 700; cursor: pointer; font-family: 'Sora', sans-serif; font-size: 13px;
+    transition: all 0.2s;
+  }
+  .btn-confirm:hover { opacity: 0.9; }
+
+  /* ─── TOAST ─────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 3000;
+    padding: 14px 20px; border-radius: var(--radius-sm); min-width: 280px;
+    display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500;
+    transform: translateY(100px); opacity: 0; transition: all 0.3s; pointer-events: none;
+    box-shadow: var(--shadow);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { background: #166534; border: 1px solid rgba(34,197,94,0.3); color: #86efac; }
+  .toast.error { background: #7f1d1d; border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+  .toast.info { background: #1e3a5f; border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; }
+
+  /* ─── PROFILE ───────────────────────────────────── */
+  .profile-header {
+    background: linear-gradient(135deg, rgba(0,212,255,0.1) 0%, rgba(240,180,41,0.08) 100%);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+    padding: 32px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .profile-avatar {
+    width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--navy-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 700; border: 3px solid rgba(0,212,255,0.3);
+  }
+  .profile-info h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .profile-info p { font-size: 13px; color: var(--gray-400); }
+  .profile-stats { display: flex; gap: 24px; margin-top: 12px; }
+  .pstat { text-align: center; }
+  .pstat .val { font-size: 18px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--gold); }
+  .pstat .lbl { font-size: 11px; color: var(--gray-400); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .payment-layout { grid-template-columns: 1fr; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+  select { appearance: none; }
+</style>
+</head>
+<body>
+
+<!-- ─── SPLASH / LOGIN ─────────────────────────────────────── -->
+<div id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-grid"></div>
+  <div class="login-card">
+    <div class="logo-mark">N</div>
+    <h1 class="login-title">Universidad Nueva Generación</h1>
+    <p class="login-sub">Portal Académico — Ingresa con tus credenciales</p>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="selectRole('estudiante',this)">
+        <svg width="14" height="14" style="margin-right:6px;vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Estudiante
+      </button>
+      <button class="role-tab" onclick="selectRole('profesor',this)">
+        <svg width="14" height="14" style="margin-right:6px;vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Profesor
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Código / Cédula</label>
+      <input class="form-input" id="loginUser" type="text" placeholder="Ej: 20240001" value="20240001">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Contraseña</label>
+      <input class="form-input" id="loginPass" type="password" placeholder="••••••••" value="12345678">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Iniciar Sesión</button>
+    <p class="login-demo">Demo: <span onclick="autofill()">Usar credenciales de prueba</span></p>
+  </div>
+</div>
+
+<!-- ─── APP SHELL ──────────────────────────────────────────── -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark-sm">N</div>
+      <div class="logo-text">
+        <div class="logo-name">Nueva Generación</div>
+        <div class="logo-tagline">Portal Académico</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">CA</div>
+      <div class="user-info">
+        <div class="name" id="sidebarName">Carlos Andrade</div>
+        <span class="role-badge" id="sidebarRoleBadge">Estudiante</span>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Principal</div>
+        <div class="nav-item active" onclick="showPage('dashboard',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Panel Principal
+        </div>
+        <div class="nav-item" onclick="showPage('horarios',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Horarios
+        </div>
+        <div class="nav-item" onclick="showPage('calificaciones',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Calificaciones
+        </div>
+        <div class="nav-item" id="navInscripcion" onclick="showPage('inscripcion',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Inscripción Materias
+        </div>
+        <div class="nav-item" id="navCargarNotas" style="display:none" onclick="showPage('cargarnotas',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Carga de Notas
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Finanzas</div>
+        <div class="nav-item" onclick="showPage('pagos',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+          Pagos y Matrícula
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Comunicación</div>
+        <div class="nav-item" onclick="showPage('notificaciones',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          Notificaciones
+          <span class="nav-badge" id="notifBadge">4</span>
+        </div>
+        <div class="nav-item" onclick="showPage('perfil',this)">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mi Perfil
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="doLogout()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Cerrar Sesión
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="topbar">
+      <div class="page-title" id="topbarTitle">Panel Principal</div>
+      <div class="topbar-actions">
+        <div class="notif-btn" onclick="showPage('notificaciones',null)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <div class="notif-dot" id="notifDot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ────────────────────────────── -->
+      <div class="page active" id="page-dashboard">
+        <div class="welcome-banner">
+          <h2 id="welcomeMsg">Bienvenido, Carlos</h2>
+          <p>Semestre 2025-I · Ingeniería de Sistemas</p>
+          <div class="welcome-date">
+            <div class="date" id="currentDate">--/--/----</div>
+            <div class="day" id="currentDay">---</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon gold">
+              <svg fill="none" stroke="#f0b429" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-value" id="dashAvg" style="color:var(--gold)">4.2</div>
+            <div class="stat-label">Promedio Actual</div>
+            <div class="stat-change up">↑ +0.3 vs semestre anterior</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon cyan">
+              <svg fill="none" stroke="#00d4ff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="stat-value" id="dashSubjects" style="color:var(--cyan)">6</div>
+            <div class="stat-label">Materias Inscritas</div>
+            <div class="stat-change">Semestre actual</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="stat-value" id="dashCredits" style="color:var(--success)">112</div>
+            <div class="stat-label">Créditos Acumulados</div>
+            <div class="stat-change up">↑ 18 este semestre</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg fill="none" stroke="#8b5cf6" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+            </div>
+            <div class="stat-value" id="dashDebt" style="color:#a78bfa">$0</div>
+            <div class="stat-label">Saldo Pendiente</div>
+            <div class="stat-change up">✓ Al día</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Materias del Semestre</span>
+              <span class="card-action" onclick="showPage('horarios',null)">Ver horario →</span>
+            </div>
+            <table class="grades-table" style="width:100%">
+              <thead>
+                <tr>
+                  <th>Materia</th>
+                  <th>Docente</th>
+                  <th>Nota</th>
+                  <th>Avance</th>
+                </tr>
+              </thead>
+              <tbody id="dashSubjectsTable"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Próximos Eventos</span>
+              </div>
+              <div id="eventsListDash"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Notificaciones Recientes</span>
+                <span class="card-action" onclick="showPage('notificaciones',null)">Ver todas →</span>
+              </div>
+              <div id="recentNotifsDash"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HORARIOS ──────────────────────────────── -->
+      <div class="page" id="page-horarios">
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header">
+            <span class="card-title">Horario Semanal — 2025-I</span>
+            <span class="card-action" onclick="printSchedule()">Imprimir →</span>
+          </div>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Detalle de Materias</span></div>
+          <table class="grades-table">
+            <thead><tr><th>Código</th><th>Materia</th><th>Docente</th><th>Salón</th><th>Horario</th><th>Créditos</th></tr></thead>
+            <tbody id="scheduleDetailTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── CALIFICACIONES ──────────────────────────── -->
+      <div class="page" id="page-calificaciones">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px">
+          <div class="stat-card">
+            <div class="stat-label" style="margin-bottom:8px">Promedio General</div>
+            <div class="stat-value" id="gradeAvg" style="color:var(--gold)">4.20</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" style="margin-bottom:8px">Materias Aprobadas</div>
+            <div class="stat-value" id="gradeApproved" style="color:var(--success)">5/6</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" style="margin-bottom:8px">Créditos Semestre</div>
+            <div class="stat-value" id="gradeSemCredits" style="color:var(--cyan)">18</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Calificaciones Detalladas</span>
+            <select class="sim-select" style="width:auto;padding:6px 30px 6px 10px;font-size:12px" onchange="filterGrades(this.value)">
+              <option value="all">Todos los semestres</option>
+              <option value="2025-1" selected>2025-I</option>
+              <option value="2024-2">2024-II</option>
+              <option value="2024-1">2024-I</option>
+            </select>
+          </div>
+          <table class="grades-table" style="width:100%">
+            <thead><tr><th>Código</th><th>Materia</th><th>Corte 1</th><th>Corte 2</th><th>Final</th><th>Nota Final</th><th>Estado</th></tr></thead>
+            <tbody id="gradesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── INSCRIPCIÓN ───────────────────────────── -->
+      <div class="page" id="page-inscripcion">
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header">
+            <span class="card-title">Período de Inscripción — 2025-II</span>
+            <span style="font-size:12px;color:var(--success);background:rgba(34,197,94,0.1);padding:4px 12px;border-radius:20px">● Abierto hasta 30/05/2025</span>
+          </div>
+          <p style="font-size:13px;color:var(--gray-400);margin-bottom:16px">Selecciona las materias que deseas inscribir para el próximo semestre. Máximo 21 créditos. Actualmente inscritos: <strong id="enrolledCount" style="color:var(--gold)">0</strong> créditos.</p>
+          <div style="display:flex;gap:10px;margin-bottom:20px">
+            <input class="nota-input" placeholder="Buscar materia..." id="subjectSearch" oninput="filterSubjects()" style="max-width:300px">
+            <select class="sim-select" style="width:auto;padding:8px 30px 8px 12px" onchange="filterSubjectDept(this.value)">
+              <option value="">Todos los departamentos</option>
+              <option value="Sistemas">Sistemas</option>
+              <option value="Matemáticas">Matemáticas</option>
+              <option value="Humanidades">Humanidades</option>
+              <option value="Electiva">Electivas</option>
+            </select>
+          </div>
+          <div class="subject-cards" id="subjectCards"></div>
+        </div>
+      </div>
+
+      <!-- ── CARGA DE NOTAS (PROFESOR) ─────────────── -->
+      <div class="page" id="page-cargarnotas">
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header">
+            <span class="card-title">Seleccionar Grupo</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <select class="sim-select" style="width:auto;padding:10px 30px 10px 14px" onchange="loadGradeGroup(this.value)">
+              <option>Programación I — Grupo A</option>
+              <option>Bases de Datos — Grupo B</option>
+              <option>Redes — Grupo A</option>
+            </select>
+            <select class="sim-select" style="width:auto;padding:10px 30px 10px 14px">
+              <option>Corte 1</option>
+              <option>Corte 2</option>
+              <option>Examen Final</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Registro de Notas</span>
+            <button class="btn-save" onclick="saveAllGrades()">Guardar todo</button>
+          </div>
+          <table class="grades-table" style="width:100%">
+            <thead><tr><th>Código</th><th>Estudiante</th><th>Nota Parcial 1</th><th>Nota Parcial 2</th><th>Trabajo</th><th>Nota Final</th><th></th></tr></thead>
+            <tbody id="gradeEntryTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PAGOS ────────────────────────────────── -->
+      <div class="page" id="page-pagos">
+        <div class="payment-layout">
+          <div>
+            <div class="card" style="margin-bottom:20px">
+              <div class="card-header">
+                <span class="card-title">Estado de Cuenta</span>
+              </div>
+              <div id="paymentList"></div>
+            </div>
+          </div>
+          <div class="payment-simulator">
+            <div class="sim-title">Simulador de Pago</div>
+            <select class="sim-select" id="paymentConcept" onchange="updatePaymentCalc()">
+              <option value="matricula">Matrícula Semestral — $2,800,000</option>
+              <option value="pension">Pensión Mensual — $800,000</option>
+              <option value="creditos">Pago por Créditos — Variable</option>
+              <option value="grado">Derechos de Grado — $450,000</option>
+            </select>
+            <select class="sim-select" id="paymentMethod" onchange="updatePaymentCalc()">
+              <option value="contado">Pago de Contado</option>
+              <option value="cuotas2">2 Cuotas</option>
+              <option value="cuotas4">4 Cuotas</option>
+              <option value="credito">Crédito ICETEX</option>
+            </select>
+            <div class="sim-amount">
+              <div class="amount" id="simAmount">$2,800,000</div>
+              <div class="label">Total a pagar</div>
+            </div>
+            <div class="sim-breakdown" id="simBreakdown"></div>
+            <button class="btn-pay" onclick="simulatePay()">
+              <svg width="16" height="16" style="vertical-align:-2px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+              Procesar Pago
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── NOTIFICACIONES ───────────────────────── -->
+      <div class="page" id="page-notificaciones">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <p style="font-size:13px;color:var(--gray-400)">Tienes <strong id="unreadCount" style="color:var(--gold)">4</strong> notificaciones sin leer.</p>
+          <button class="btn-save" onclick="markAllRead()">Marcar todo como leído</button>
+        </div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+
+      <!-- ── PERFIL ────────────────────────────────── -->
+      <div class="page" id="page-perfil">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profileAvatar">CA</div>
+          <div>
+            <h2 id="profileName">Carlos Andrade Pérez</h2>
+            <p id="profileInfo">Ingeniería de Sistemas · Código: 20240001</p>
+            <div class="profile-stats">
+              <div class="pstat"><div class="val">4.20</div><div class="lbl">Promedio</div></div>
+              <div class="pstat"><div class="val">112</div><div class="lbl">Créditos</div></div>
+              <div class="pstat"><div class="val">6to</div><div class="lbl">Semestre</div></div>
+              <div class="pstat"><div class="val">82%</div><div class="lbl">Asistencia</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:18px">Información Personal</div>
+            <table style="width:100%;font-size:13px;border-collapse:collapse" id="profileDataTable"></table>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:18px">Cambiar Contraseña</div>
+            <div class="form-group">
+              <label class="form-label">Contraseña actual</label>
+              <input class="form-input" type="password" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nueva contraseña</label>
+              <input class="form-input" type="password" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirmar nueva contraseña</label>
+              <input class="form-input" type="password" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" onclick="showToast('Contraseña actualizada exitosamente','success')">Actualizar Contraseña</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Confirmar Inscripción</h3>
+    <p id="modalText">¿Deseas inscribir esta materia?</p>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" id="modalConfirm">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" id="toastIcon"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+// ─── DATOS DE LA APP ─────────────────────────────────────────
+const appData = {
+  currentRole: 'estudiante',
+  users: {
+    estudiante: {
+      name: 'Carlos Andrade Pérez', code: '20240001', avatar: 'CA',
+      program: 'Ingeniería de Sistemas', semester: '6to', email: 'c.andrade@ung.edu.co',
+      phone: '310-456-7890', city: 'Bogotá D.C.', avg: 4.2, credits: 112
+    },
+    profesor: {
+      name: 'Dra. Patricia Mora', code: 'P-0042', avatar: 'PM',
+      program: 'Docente Titular — Ing. Sistemas', semester: '', email: 'p.mora@ung.edu.co',
+      phone: '318-234-5678', city: 'Bogotá D.C.'
+    }
+  },
+  subjects: [
+    { id:'SIS301', name:'Programación III', teacher:'Dr. García', room:'Lab-B204', days:[1,3], time:'07:00', credits:4, color:'sc-blue', grade:{c1:4.5,c2:4.2,final:4.8} },
+    { id:'MAT201', name:'Cálculo Diferencial', teacher:'Dra. Mora', room:'A-102', days:[2,4], time:'09:00', credits:3, color:'sc-green', grade:{c1:3.8,c2:4.0,final:4.2} },
+    { id:'SIS302', name:'Bases de Datos', teacher:'Ing. López', room:'Lab-C310', days:[1,3,5], time:'11:00', credits:4, color:'sc-purple', grade:{c1:4.0,c2:3.7,final:4.5} },
+    { id:'HUM101', name:'Inglés Técnico', teacher:'Prof. Ruiz', room:'B-215', days:[2,4], time:'13:00', credits:2, color:'sc-amber', grade:{c1:4.8,c2:5.0,final:4.9} },
+    { id:'SIS303', name:'Redes de Computadores', teacher:'Dr. Castro', room:'Lab-D101', days:[3,5], time:'15:00', credits:3, color:'sc-cyan', grade:{c1:3.5,c2:3.8,final:2.9} },
+    { id:'SIS304', name:'Ingeniería de Software', teacher:'Dra. Vargas', room:'A-305', days:[1,4], time:'17:00', credits:3, color:'sc-pink', grade:{c1:4.2,c2:4.5,final:4.7} }
+  ],
+  nextSubjects: [
+    { id:'SIS401', name:'Inteligencia Artificial', dept:'Sistemas', teacher:'Dr. García', credits:4, spots:8, enrolled:false },
+    { id:'SIS402', name:'Desarrollo Móvil', dept:'Sistemas', teacher:'Ing. Vargas', credits:3, spots:12, enrolled:false },
+    { id:'MAT301', name:'Estadística Avanzada', dept:'Matemáticas', teacher:'Dra. Mora', credits:3, spots:5, enrolled:false },
+    { id:'SIS403', name:'Seguridad Informática', dept:'Sistemas', teacher:'Ing. Castro', credits:3, spots:0, enrolled:false },
+    { id:'HUM201', name:'Liderazgo Organizacional', dept:'Humanidades', teacher:'Prof. Ruiz', credits:2, spots:20, enrolled:false },
+    { id:'ELE101', name:'Big Data y Analytics', dept:'Electiva', teacher:'Ing. Ramírez', credits:3, spots:15, enrolled:false },
+    { id:'ELE102', name:'Blockchain y Fintech', dept:'Electiva', teacher:'Ing. López', credits:3, spots:10, enrolled:false },
+    { id:'MAT302', name:'Cálculo Vectorial', dept:'Matemáticas', teacher:'Dra. Nieto', credits:4, spots:3, enrolled:false }
+  ],
+  payments: [
+    { concept:'Matrícula 2025-I', date:'05/02/2025', amount:'$2,800,000', status:'paid' },
+    { concept:'Pensión Marzo 2025', date:'03/03/2025', amount:'$800,000', status:'paid' },
+    { concept:'Pensión Abril 2025', date:'05/04/2025', amount:'$800,000', status:'paid' },
+    { concept:'Pensión Mayo 2025', date:'05/05/2025', amount:'$800,000', status:'pending' },
+    { concept:'Laboratorio Sistemas', date:'15/02/2025', amount:'$120,000', status:'paid' },
+    { concept:'Carné Universitario', date:'10/01/2025', amount:'$35,000', status:'overdue' }
+  ],
+  notifications: [
+    { type:'warning', title:'Plazo de inscripción próximo a vencer', text:'Tienes hasta el 30 de mayo para inscribir materias del semestre 2025-II. Recuerda confirmar tu selección.', time:'Hace 2 horas', read:false },
+    { type:'danger', title:'Nota en riesgo — Redes de Computadores', text:'Tu nota parcial en Redes de Computadores es 2.9. Tienes la opción de realizar actividades de recuperación.', time:'Hace 5 horas', read:false },
+    { type:'success', title:'Pago verificado correctamente', text:'Se confirmó el pago de Pensión Abril 2025 por $800,000. Comprobante disponible en tu correo.', time:'Hace 1 día', read:false },
+    { type:'info', title:'Reunión académica obligatoria', text:'El día 20 de mayo a las 10:00 AM habrá una reunión de programa en el Auditorio Principal. Asistencia obligatoria.', time:'Hace 2 días', read:false },
+    { type:'info', title:'Actualización del portal académico', text:'Se han realizado mejoras al sistema de calificaciones. Consulta el nuevo panel de seguimiento.', time:'Hace 3 días', read:true },
+    { type:'success', title:'Beca de excelencia aprobada', text:'¡Felicitaciones! Tu solicitud de beca de excelencia académica ha sido aprobada para el semestre 2025-II.', time:'Hace 1 semana', read:true }
+  ],
+  studentsList: [
+    { code:'20240001', name:'Carlos Andrade' }, { code:'20240012', name:'Laura Betancur' },
+    { code:'20240023', name:'Diego Castaño' }, { code:'20240034', name:'Valeria Duarte' },
+    { code:'20240045', name:'Miguel Escobar' }, { code:'20240056', name:'Alejandra Forero' },
+    { code:'20240067', name:'Juan Gómez' }, { code:'20240078', name:'Sara Herrera' }
+  ]
+};
+
+// ─── LOGIN ────────────────────────────────────────────────────
+function selectRole(role, el) {
+  appData.currentRole = role;
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function autofill() {
+  document.getElementById('loginUser').value = '20240001';
+  document.getElementById('loginPass').value = '12345678';
+}
+function doLogin() {
+  const user = document.getElementById('loginUser').value;
+  const pass = document.getElementById('loginPass').value;
+  if (!user || !pass) { showToast('Completa todos los campos','error'); return; }
+  const role = appData.currentRole;
+  const u = appData.users[role];
+  document.getElementById('sidebarName').textContent = u.name;
+  document.getElementById('sidebarAvatar').textContent = u.avatar;
+  const badge = document.getElementById('sidebarRoleBadge');
+  badge.textContent = role === 'profesor' ? 'Profesor' : 'Estudiante';
+  badge.className = 'role-badge ' + (role === 'profesor' ? 'profesor' : '');
+  document.getElementById('welcomeMsg').textContent = 'Bienvenido/a, ' + u.name.split(' ')[0];
+  document.getElementById('profileAvatar').textContent = u.avatar;
+  document.getElementById('profileName').textContent = u.name;
+  document.getElementById('profileInfo').textContent = u.program + ' · Código: ' + u.code;
+  if (role === 'profesor') {
+    document.getElementById('navCargarNotas').style.display = 'flex';
+    document.getElementById('navInscripcion').style.display = 'none';
+  } else {
+    document.getElementById('navCargarNotas').style.display = 'none';
+    document.getElementById('navInscripcion').style.display = 'flex';
+  }
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('app').classList.add('visible');
+  initApp();
+}
+function doLogout() {
+  document.getElementById('splash').style.display = 'flex';
+  document.getElementById('app').classList.remove('visible');
+}
+
+// ─── NAV ─────────────────────────────────────────────────────
+const pageTitles = {
+  dashboard:'Panel Principal', horarios:'Horarios', calificaciones:'Calificaciones',
+  inscripcion:'Inscripción de Materias', cargarnotas:'Carga de Notas',
+  pagos:'Pagos y Matrícula', notificaciones:'Notificaciones', perfil:'Mi Perfil'
+};
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('topbarTitle').textContent = pageTitles[id] || id;
+}
+
+// ─── INIT APP ─────────────────────────────────────────────────
+function initApp() {
+  setDate();
+  buildDashboardTable();
+  buildDashboardEvents();
+  buildDashboardNotifs();
+  buildSchedule();
+  buildGradesTable();
+  buildSubjectCards();
+  buildPaymentList();
+  updatePaymentCalc();
+  buildNotifList();
+  buildProfileData();
+  buildGradeEntryTable();
+}
+
+function setDate() {
+  const now = new Date();
+  const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  document.getElementById('currentDate').textContent = now.toLocaleDateString('es-CO');
+  document.getElementById('currentDay').textContent = days[now.getDay()] + ', ' + now.getDate() + ' de ' + months[now.getMonth()];
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────
+function buildDashboardTable() {
+  const tbody = document.getElementById('dashSubjectsTable');
+  tbody.innerHTML = appData.subjects.map(s => {
+    const avg = ((s.grade.c1 + s.grade.c2 + s.grade.final) / 3).toFixed(1);
+    const cl = avg >= 3.5 ? 'grade-a' : avg >= 3.0 ? 'grade-b' : 'grade-d';
+    const pct = Math.round((parseFloat(avg)/5)*100);
+    return `<tr>
+      <td><span style="font-weight:600;color:var(--white)">${s.name}</span><br><span style="font-size:11px;color:var(--gray-400)">${s.id}</span></td>
+      <td style="color:var(--gray-400);font-size:12px">${s.teacher}</td>
+      <td><span class="grade-pill ${cl}">${avg}</span></td>
+      <td><div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div><span style="font-size:10px;color:var(--gray-400);margin-left:6px">${pct}%</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function buildDashboardEvents() {
+  const events = [
+    { date:'15 Mayo', label:'Parcial Cálculo', color:'var(--warning)' },
+    { date:'18 Mayo', label:'Entrega Lab. BD', color:'var(--cyan)' },
+    { date:'22 Mayo', label:'Examen Redes', color:'var(--danger)' },
+    { date:'30 Mayo', label:'Cierre Inscripciones', color:'var(--gold)' }
+  ];
+  document.getElementById('eventsListDash').innerHTML = events.map(e => `
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <div style="min-width:60px;font-size:11px;font-family:'JetBrains Mono',monospace;color:${e.color};font-weight:700">${e.date}</div>
+      <div style="font-size:13px;color:var(--white)">${e.label}</div>
+    </div>`).join('');
+}
+
+function buildDashboardNotifs() {
+  const recent = appData.notifications.filter(n => !n.read).slice(0,3);
+  const icons = { warning:'⚠', danger:'⚡', success:'✓', info:'ℹ' };
+  document.getElementById('recentNotifsDash').innerHTML = recent.map(n => `
+    <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <div style="font-size:12px;font-weight:600;color:var(--white);margin-bottom:2px">${n.title}</div>
+      <div style="font-size:11px;color:var(--gray-400)">${n.time}</div>
+    </div>`).join('') || '<p style="font-size:13px;color:var(--gray-400)">Sin notificaciones nuevas.</p>';
+}
+
+// ─── HORARIOS ────────────────────────────────────────────────
+function buildSchedule() {
+  const days = ['Hora', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+  const times = ['07:00', '09:00', '11:00', '13:00', '15:00', '17:00'];
+  const grid = document.getElementById('scheduleGrid');
+  let html = days.map(d => `<div class="schedule-header">${d}</div>`).join('');
+  times.forEach((t, ti) => {
+    html += `<div class="schedule-time">${t}</div>`;
+    for (let d = 1; d <= 5; d++) {
+      const s = appData.subjects.find(sub => sub.days.includes(d) && sub.time === t);
+      if (s) html += `<div class="schedule-class ${s.color}"><div class="sc-name">${s.name}</div><div class="sc-room">${s.room}</div></div>`;
+      else html += `<div class="schedule-cell"></div>`;
+    }
+  });
+  grid.innerHTML = html;
+  const tbody = document.getElementById('scheduleDetailTable');
+  const dayNames = ['','Lunes','Martes','Miércoles','Jueves','Viernes'];
+  tbody.innerHTML = appData.subjects.map(s =>
+    `<tr><td><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan)">${s.id}</span></td>
+     <td style="font-weight:500">${s.name}</td><td style="color:var(--gray-400)">${s.teacher}</td>
+     <td style="color:var(--gray-400)">${s.room}</td>
+     <td style="color:var(--gray-400)">${s.days.map(d => dayNames[d]).join(', ')} ${s.time}</td>
+     <td><span class="grade-pill grade-b">${s.credits} cr.</span></td></tr>`
+  ).join('');
+}
+
+// ─── CALIFICACIONES ─────────────────────────────────────────
+function buildGradesTable(filter = '2025-1') {
+  const tbody = document.getElementById('gradesTableBody');
+  const grades = appData.subjects.map(s => {
+    const final = ((s.grade.c1 + s.grade.c2 + s.grade.final) / 3).toFixed(2);
+    const cl = parseFloat(final) >= 3.5 ? 'grade-a' : parseFloat(final) >= 3.0 ? 'grade-b' : parseFloat(final) >= 2.5 ? 'grade-c' : 'grade-d';
+    const status = parseFloat(final) >= 3.0;
+    return { ...s, finalAvg: final, cl, status };
+  });
+  const approved = grades.filter(g => parseFloat(g.finalAvg) >= 3.0).length;
+  const avg = (grades.reduce((a, g) => a + parseFloat(g.finalAvg), 0) / grades.length).toFixed(2);
+  document.getElementById('gradeAvg').textContent = avg;
+  document.getElementById('gradeApproved').textContent = approved + '/' + grades.length;
+  tbody.innerHTML = grades.map(g =>
+    `<tr><td><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan)">${g.id}</span></td>
+     <td style="font-weight:500">${g.name}</td>
+     <td style="text-align:center"><span class="grade-pill grade-b">${g.grade.c1}</span></td>
+     <td style="text-align:center"><span class="grade-pill grade-b">${g.grade.c2}</span></td>
+     <td style="text-align:center"><span class="grade-pill grade-b">${g.grade.final}</span></td>
+     <td style="text-align:center"><span class="grade-pill ${g.cl}">${g.finalAvg}</span></td>
+     <td><span style="font-size:11px;padding:3px 10px;border-radius:20px;${g.status ? 'background:rgba(34,197,94,0.1);color:var(--success)' : 'background:rgba(239,68,68,0.1);color:var(--danger)'}">${g.status ? '✓ Aprobado' : '✗ Reprobado'}</span></td>
+     </tr>`
+  ).join('');
+}
+function filterGrades(val) { buildGradesTable(val); }
+
+// ─── INSCRIPCIÓN ─────────────────────────────────────────────
+let enrolledCredits = 0;
+function buildSubjectCards(filter = '', dept = '') {
+  const cards = document.getElementById('subjectCards');
+  const filtered = appData.nextSubjects.filter(s =>
+    (!filter || s.name.toLowerCase().includes(filter.toLowerCase()) || s.id.toLowerCase().includes(filter.toLowerCase())) &&
+    (!dept || s.dept === dept)
+  );
+  cards.innerHTML = filtered.map(s => {
+    const full = s.spots === 0;
+    return `<div class="subject-card ${s.enrolled ? 'enrolled' : ''} ${full ? 'full' : ''}" id="scard-${s.id}">
+      <div class="subj-code">${s.id}</div>
+      <div class="subj-name">${s.name}</div>
+      <div class="subj-info">${s.teacher} · Depto. ${s.dept}</div>
+      <div class="subj-meta">
+        <span class="subj-credits">${s.credits} créditos</span>
+        <span class="subj-status" style="color:${full ? 'var(--danger)' : s.enrolled ? 'var(--success)' : 'var(--gray-400)'}">${full ? '✗ Cupos llenos' : s.enrolled ? '✓ Inscrito' : s.spots + ' cupos'}</span>
+      </div>
+      ${!full ? `<button class="btn-enroll ${s.enrolled ? 'enrolled' : ''}" onclick="toggleEnroll('${s.id}')">${s.enrolled ? '✓ Inscrito — Cancelar' : 'Inscribir Materia'}</button>` : ''}
+    </div>`;
+  }).join('');
+}
+function filterSubjects() { buildSubjectCards(document.getElementById('subjectSearch').value); }
+function filterSubjectDept(dept) { buildSubjectCards(document.getElementById('subjectSearch').value, dept); }
+function toggleEnroll(id) {
+  const s = appData.nextSubjects.find(x => x.id === id);
+  if (!s.enrolled && enrolledCredits + s.credits > 21) { showToast('No puedes superar 21 créditos','error'); return; }
+  if (!s.enrolled) {
+    openModal('Confirmar Inscripción', `¿Deseas inscribir <strong>${s.name}</strong> (${s.credits} créditos)?`, () => {
+      s.enrolled = true; enrolledCredits += s.credits;
+      document.getElementById('enrolledCount').textContent = enrolledCredits;
+      buildSubjectCards(); showToast(`${s.name} inscrita exitosamente`, 'success'); closeModal();
+    });
+  } else {
+    s.enrolled = false; enrolledCredits -= s.credits;
+    document.getElementById('enrolledCount').textContent = enrolledCredits;
+    buildSubjectCards(); showToast(`${s.name} cancelada`, 'info');
+  }
+}
+
+// ─── PAGOS ────────────────────────────────────────────────────
+function buildPaymentList() {
+  const list = document.getElementById('paymentList');
+  const statusMap = { paid: ['pi-paid','ps-paid','Pagado','var(--success)'], pending: ['pi-pending','ps-pending','Pendiente','var(--warning)'], overdue: ['pi-overdue','ps-overdue','Vencido','var(--danger)'] };
+  list.innerHTML = appData.payments.map(p => {
+    const [ic, sc, sl, col] = statusMap[p.status];
+    return `<div class="payment-row">
+      <div class="payment-icon ${ic}">
+        <svg width="18" height="18" fill="none" stroke="${col}" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+      </div>
+      <div class="payment-info">
+        <div class="payment-concept">${p.concept}</div>
+        <div class="payment-date">${p.date}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="payment-amount" style="color:${col}">${p.amount}</div>
+        <span class="payment-status ${sc}">${sl}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+const paymentAmounts = { matricula:2800000, pension:800000, creditos:1260000, grado:450000 };
+const paymentLabels = { matricula:'Matrícula Semestral', pension:'Pensión Mensual', creditos:'Pago por Créditos (18 cr)', grado:'Derechos de Grado' };
+function updatePaymentCalc() {
+  const concept = document.getElementById('paymentConcept').value;
+  const method = document.getElementById('paymentMethod').value;
+  const base = paymentAmounts[concept];
+  let total = base, discount = 0, fee = 0;
+  if (method === 'contado') { discount = base * 0.05; total = base - discount; }
+  else if (method === 'cuotas2') { fee = base * 0.02; total = base + fee; }
+  else if (method === 'cuotas4') { fee = base * 0.05; total = base + fee; }
+  else if (method === 'credito') { fee = base * 0.08; total = base + fee; }
+  document.getElementById('simAmount').textContent = '$' + total.toLocaleString('es-CO');
+  const rows = [
+    { label: paymentLabels[concept], val: '$' + base.toLocaleString('es-CO') },
+    ...(discount ? [{ label: 'Descuento pronto pago (5%)', val: '-$' + discount.toLocaleString('es-CO'), color:'var(--success)' }] : []),
+    ...(fee ? [{ label: 'Cargo financiero', val: '+$' + fee.toLocaleString('es-CO'), color:'var(--warning)' }] : []),
+    { label: 'Total a pagar', val: '$' + total.toLocaleString('es-CO'), total: true }
+  ];
+  document.getElementById('simBreakdown').innerHTML = rows.map(r =>
+    `<div class="sim-row ${r.total ? 'total' : ''}"><span style="color:${r.color||'var(--gray-400)'}">${r.label}</span><span style="color:${r.color||'var(--white)'}">${r.val}</span></div>`
+  ).join('');
+}
+function simulatePay() { showToast('Pago procesado exitosamente. Revisa tu correo.', 'success'); }
+
+// ─── NOTIFICACIONES ──────────────────────────────────────────
+function buildNotifList() {
+  const icons = {
+    warning: `<svg width="18" height="18" fill="none" stroke="var(--warning)" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    danger: `<svg width="18" height="18" fill="none" stroke="var(--danger)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+    success: `<svg width="18" height="18" fill="none" stroke="var(--success)" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+    info: `<svg width="18" height="18" fill="none" stroke="var(--info)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+  };
+  const unread = appData.notifications.filter(n => !n.read).length;
+  document.getElementById('unreadCount').textContent = unread;
+  document.getElementById('notifBadge').textContent = unread;
+  document.getElementById('notifDot').style.display = unread ? 'block' : 'none';
+  document.getElementById('notifList').innerHTML = appData.notifications.map((n, i) => `
+    <div class="notif-item ${n.read ? '' : 'unread'}" onclick="readNotif(${i})">
+      <div class="notif-icon ${n.type}">${icons[n.type]}</div>
+      <div class="notif-content">
+        <div class="notif-title">${n.title}</div>
+        <div class="notif-text">${n.text}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+      ${!n.read ? '<div class="notif-unread-dot"></div>' : ''}
+    </div>`).join('');
+}
+function readNotif(i) { appData.notifications[i].read = true; buildNotifList(); }
+function markAllRead() { appData.notifications.forEach(n => n.read = true); buildNotifList(); showToast('Todas las notificaciones marcadas como leídas', 'success'); }
+
+// ─── PERFIL ──────────────────────────────────────────────────
+function buildProfileData() {
+  const role = appData.currentRole;
+  const u = appData.users[role];
+  const rows = [
+    { label:'Nombre Completo', val: u.name },
+    { label:'Código', val: u.code },
+    { label:'Correo Institucional', val: u.email },
+    { label:'Teléfono', val: u.phone },
+    { label:'Ciudad', val: u.city },
+    { label:'Programa', val: u.program }
+  ];
+  document.getElementById('profileDataTable').innerHTML = rows.map(r =>
+    `<tr><td style="color:var(--gray-400);padding:8px 0;width:40%">${r.label}</td><td style="color:var(--white);padding:8px 0">${r.val}</td></tr>`
+  ).join('');
+}
+
+// ─── CARGA DE NOTAS ─────────────────────────────────────────
+function buildGradeEntryTable() {
+  const tbody = document.getElementById('gradeEntryTable');
+  tbody.innerHTML = appData.studentsList.map((st, i) => {
+    const g1 = (3.5 + Math.random() * 1.5).toFixed(1);
+    const g2 = (3.0 + Math.random() * 2.0).toFixed(1);
+    const g3 = (3.0 + Math.random() * 2.0).toFixed(1);
+    const fin = ((parseFloat(g1) + parseFloat(g2) + parseFloat(g3)) / 3).toFixed(2);
+    return `<tr>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan)">${st.code}</td>
+      <td style="font-weight:500">${st.name}</td>
+      <td><input class="nota-input" type="number" min="0" max="5" step="0.1" value="${g1}" style="width:80px" oninput="recalcFinal(${i})"></td>
+      <td><input class="nota-input" type="number" min="0" max="5" step="0.1" value="${g2}" style="width:80px" oninput="recalcFinal(${i})"></td>
+      <td><input class="nota-input" type="number" min="0" max="5" step="0.1" value="${g3}" style="width:80px" oninput="recalcFinal(${i})"></td>
+      <td id="final-${i}"><span class="grade-pill ${parseFloat(fin)>=3?'grade-a':'grade-d'}">${fin}</span></td>
+      <td><button class="btn-save" onclick="saveGrade(${i})">Guardar</button></td>
+    </tr>`;
+  }).join('');
+}
+function recalcFinal(i) {
+  const row = document.getElementById('gradeEntryTable').rows[i];
+  const g1 = parseFloat(row.cells[2].querySelector('input').value) || 0;
+  const g2 = parseFloat(row.cells[3].querySelector('input').value) || 0;
+  const g3 = parseFloat(row.cells[4].querySelector('input').value) || 0;
+  const fin = ((g1 + g2 + g3) / 3).toFixed(2);
+  document.getElementById('final-' + i).innerHTML = `<span class="grade-pill ${parseFloat(fin)>=3?'grade-a':'grade-d'}">${fin}</span>`;
+}
+function saveGrade(i) { showToast('Nota guardada para ' + appData.studentsList[i].name, 'success'); }
+function saveAllGrades() { showToast('Todas las notas guardadas exitosamente', 'success'); }
+function loadGradeGroup(g) { buildGradeEntryTable(); }
+
+// ─── MODAL & TOAST ──────────────────────────────────────────
+let modalCallback = null;
+function openModal(title, text, cb) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').innerHTML = text;
+  document.getElementById('modal').classList.add('open');
+  modalCallback = cb;
+  document.getElementById('modalConfirm').onclick = cb;
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+let toastTimer;
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function printSchedule() { showToast('Preparando impresión del horario...', 'info'); }
+</script>
+</body>
+</html>
