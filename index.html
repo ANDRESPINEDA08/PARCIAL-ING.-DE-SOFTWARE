@@ -1106,7 +1106,7 @@ function buildSchedule() {
   grid.innerHTML = html;
   const tbody = document.getElementById('scheduleDetailTable');
   const dayNames = ['','Lunes','Martes','Miércoles','Jueves','Viernes'];
-  tbody.innerHTML = appData.subjects.map(s =>
+  tbody.innerHTML = appData.subjects.map(s =>  <!-- corrección -->
     `<tr><td><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan)">${s.id}</span></td>
      <td style="font-weight:500">${s.name}</td><td style="color:var(--gray-400)">${s.teacher}</td>
      <td style="color:var(--gray-400)">${s.room}</td>
@@ -1115,9 +1115,9 @@ function buildSchedule() {
   ).join('');
 }
 
-// ─── CALIFICACIONES ─────────────────────────────────────────
+// ─── CALIFICACIONES ───────────────────────────────────────── <!-- actualización -->
 function buildGradesTable(filter = '2025-1') {
-  const tbody = document.getElementById('gradesTableBody');
+  const tbody = document.getElementById('gradesTableBody') ;
   const grades = appData.subjects.map(s => {
     const final = ((s.grade.c1 + s.grade.c2 + s.grade.final) / 3).toFixed(2);
     const cl = parseFloat(final) >= 3.5 ? 'grade-a' : parseFloat(final) >= 3.0 ? 'grade-b' : parseFloat(final) >= 2.5 ? 'grade-c' : 'grade-d';
